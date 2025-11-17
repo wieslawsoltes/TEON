@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+env:
+  DOTNET_VERSION: 10.0.x
+
+jobs:
+  pack-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore TEON.sln
+
+      - name: Build
+        run: dotnet build src/Teon/Teon.csproj --configuration Release --no-restore
+
+      - name: Pack
+        run: dotnet pack src/Teon/Teon.csproj --configuration Release --no-build --output artifacts
+
+      - name: Upload NuGet package
+        uses: actions/upload-artifact@v4
+        with:
+          name: teon-packages
+          path: artifacts/*.nupkg
+
+      - name: Upload symbol package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: teon-symbols
+          path: artifacts/*.snupkg
+
+      - name: Publish to NuGet (requires NUGET_API_KEY secret)
+        if: secrets.NUGET_API_KEY != ''
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          for package in artifacts/*.nupkg; do
+            dotnet nuget push "$package" \
+              --api-key "$NUGET_API_KEY" \
+              --source https://api.nuget.org/v3/index.json \
+              --skip-duplicate;
+          done

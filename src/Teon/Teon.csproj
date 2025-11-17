@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Teon</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Wieslaw Soltes</Authors>
+    <Company>Wieslaw Soltes</Company>
+    <Description>Token-Efficient Object Notation (TEON) parser and utilities for high-performance, low-token serialization.</Description>
+    <PackageProjectUrl>https://github.com/wieslawsoltes/TEON</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/wieslawsoltes/TEON</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>serialization;json;teon;ai;llm;token-efficient</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>specification.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\specification.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
